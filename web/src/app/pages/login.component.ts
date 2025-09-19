@@ -8,7 +8,7 @@ import { login } from '../state/auth/auth.actions';
   standalone: true,
   selector: 'app-login',
   imports: [CommonModule, FormsModule],
-  template: \`
+  template: `
   <div class="auth">
     <h2>Login</h2>
     <form (ngSubmit)="onSubmit()">
@@ -22,14 +22,14 @@ import { login } from '../state/auth/auth.actions';
     </form>
     <p class="hint">Try admin@demo.io, Admin@123</p>
   </div>
-  \`,
-  styles: [\`
+  `,
+  styles: [`
     .auth{max-width:360px;margin:40px auto;padding:20px;border:1px solid #eee;border-radius:8px}
     label{display:block;margin:8px 0}
     input{width:100%;padding:8px}
     button{margin-top:8px;padding:8px 12px}
     .hint{opacity:.7;margin-top:8px}
-  \`]
+  `]
 })
 export class LoginComponent {
   email = '';

@@ -8,7 +8,7 @@ import { loadTasks, createTask, updateTask, deleteTask } from '../state/tasks/ta
   standalone: true,
   selector: 'app-tasks',
   imports: [CommonModule, FormsModule],
-  template: \`
+  template: `
   <div class="topbar">
     <div>Secure Tasks</div>
     <div>Role: {{role || '—'}}</div>
@@ -34,14 +34,16 @@ import { loadTasks, createTask, updateTask, deleteTask } from '../state/tasks/ta
       <input [(ngModel)]="t.title"/>
       <input [(ngModel)]="t.description"/>
       <select [(ngModel)]="t.status">
-        <option>OPEN</option><option>IN_PROGRESS</option><option>DONE</option>
+        <option>OPEN</option>
+        <option>IN_PROGRESS</option>
+        <option>DONE</option>
       </select>
       <button (click)="save(t)">Save</button>
     </div>
     <div class="small">Assignee ID: {{t.assignee?.id || '—'}}</div>
   </div>
-  \`,
-  styles: [\`
+  `,
+  styles: [`
     .topbar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid #eee}
     .spacer{flex:1}
     .new{margin:16px 0;padding:12px;border:1px dashed #ddd}
@@ -50,7 +52,7 @@ import { loadTasks, createTask, updateTask, deleteTask } from '../state/tasks/ta
     input, select{padding:6px}
     button{padding:6px 10px}
     .small{opacity:.7;margin-top:4px}
-  \`]
+  `]
 })
 export class TasksComponent implements OnInit {
   tasks:any[] = [];
@@ -60,13 +62,26 @@ export class TasksComponent implements OnInit {
   constructor(private store: Store<any>) {}
 
   ngOnInit() {
-    this.store.select(s=>s.auth.user).subscribe(u=> this.role = u?.role);
-    this.store.select(s=>s.tasks.list).subscribe(list=> this.tasks = list);
+    this.store.select(s => s.auth.user).subscribe(u => this.role = u?.role);
+    this.store.select(s => s.tasks.list).subscribe(list => this.tasks = list);
     this.store.dispatch(loadTasks());
   }
 
-  add(){ this.store.dispatch(createTask({ title: this.newTitle, description: this.newDesc, assigneeId: this.assigneeId })); this.newTitle=''; this.newDesc=''; this.assigneeId=undefined; }
-  save(t:any){ this.store.dispatch(updateTask({ id: t.id, changes: { title:t.title, description:t.description, status:t.status } })); }
-  remove(id:number){ this.store.dispatch(deleteTask({ id })); }
-  logout(){ localStorage.removeItem('token'); location.href='/login'; }
+  add() {
+    this.store.dispatch(createTask({ title: this.newTitle, description: this.newDesc, assigneeId: this.assigneeId }));
+    this.newTitle=''; this.newDesc=''; this.assigneeId=undefined;
+  }
+
+  save(t:any) {
+    this.store.dispatch(updateTask({ id: t.id, changes: { title:t.title, description:t.description, status:t.status } }));
+  }
+
+  remove(id:number) {
+    this.store.dispatch(deleteTask({ id }));
+  }
+
+  logout() {
+    localStorage.removeItem('token');
+    location.href='/login';
+  }
 }
